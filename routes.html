@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Маршруты</title>
+
+<style>
+body {margin:0; font-family:Segoe UI;}
+.dark {background:#121212; color:#fff;}
+
+header {display:flex; justify-content:space-between; padding:15px 40px; background:#2c3e50;}
+
+nav a {margin:0 10px; text-decoration:none;}
+nav a {color:black;}
+.dark nav a {color:white;}
+
+nav a.active {color:#a855f7 !important;}
+
+.routes {display:flex; flex-wrap:wrap; justify-content:center; margin-top:20px;}
+
+.route {
+background:white;
+padding:20px;
+margin:15px;
+border-radius:15px;
+width:260px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.dark .route {background:#1e1e1e;}
+
+.schedule {
+display:none;
+margin-top:10px;
+padding:10px;
+background:#eee;
+border-radius:8px;
+}
+.dark .schedule {background:#333;}
+
+button {
+background:#3498db;
+color:white;
+border:none;
+padding:8px;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>🚍 TransportX</div>
+<nav>
+<a href="index.html">Главная</a>
+<a href="routes.html">Маршруты</a>
+<a href="map.html">Карта</a>
+</nav>
+<button onclick="toggleTheme()">🌙</button>
+</header>
+
+<div id="routes" class="routes"></div>
+
+<script>
+
+const routes = [
+{name:"Автобус №1", time:"06:00 - 23:00"},
+{name:"Автобус №2", time:"06:30 - 22:30"},
+{name:"Трамвай №3", time:"05:30 - 23:30"}
+];
+
+function createRoutes(){
+const container = document.getElementById("routes");
+
+routes.forEach(r=>{
+const card = document.createElement("div");
+card.className = "route";
+
+const title = document.createElement("h3");
+title.textContent = r.name;
+
+const btn = document.createElement("button");
+btn.textContent = "Показать расписание";
+
+const sched = document.createElement("div");
+sched.className = "schedule";
+sched.textContent = r.time;
+
+btn.addEventListener("click", ()=>{
+if(sched.style.display === "block"){
+sched.style.display = "none";
+} else {
+sched.style.display = "block";
+}
+});
+
+card.appendChild(title);
+card.appendChild(btn);
+card.appendChild(sched);
+
+container.appendChild(card);
+});
+}
+
+createRoutes();
+
+// тема
+function toggleTheme(){
+document.body.classList.toggle("dark");
+localStorage.setItem("theme", document.body.classList.contains("dark"));
+}
+
+if(localStorage.getItem("theme")==="true"){
+document.body.classList.add("dark");
+}
+
+// активная вкладка
+document.querySelectorAll("nav a").forEach(link=>{
+if(link.href === window.location.href){
+link.classList.add("active");
+}
+});
+
+</script>
+
+</body>
+</html>

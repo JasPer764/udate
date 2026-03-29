@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>TransportX</title>
+
+<style>
+body {margin:0; font-family:Segoe UI; transition:0.3s;}
+.dark {background:#121212; color:#fff;}
+
+header {
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:linear-gradient(90deg,#2c3e50,#34495e);
+}
+
+.logo {font-weight:bold; font-size:20px; color:white;}
+
+nav a {
+margin:0 15px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a {color:black;}
+.dark nav a {color:white;}
+
+nav a:hover {color:#1abc9c;}
+
+nav a.active {
+color:#a855f7 !important;
+border-bottom:2px solid #a855f7;
+padding-bottom:3px;
+}
+
+.hero {
+text-align:center;
+padding:100px 20px;
+background:linear-gradient(120deg,#3498db,#6c5ce7);
+color:white;
+}
+
+.cards {
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+margin:40px;
+}
+
+.card {
+background:white;
+padding:25px;
+margin:15px;
+border-radius:15px;
+width:220px;
+text-align:center;
+box-shadow:0 6px 15px rgba(0,0,0,0.15);
+transition:0.3s;
+}
+
+.card:hover {transform:translateY(-10px);}
+.dark .card {background:#1e1e1e;}
+
+button {
+background:linear-gradient(45deg,#3498db,#6c5ce7);
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🚍 TransportX</div>
+
+<nav>
+<a href="index.html">Главная</a>
+<a href="routes.html">Маршруты</a>
+<a href="map.html">Карта</a>
+</nav>
+
+<button onclick="toggleTheme()">🌙</button>
+</header>
+
+<section class="hero">
+<h1>Городской транспорт</h1>
+<p>Современная система маршрутов</p>
+</section>
+
+<section class="cards">
+<div class="card">🚍 Автобусы</div>
+<div class="card">🚋 Трамваи</div>
+<div class="card">🚐 Маршрутки</div>
+<div class="card">🚇 Метро</div>
+</section>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle("dark");
+localStorage.setItem("theme", document.body.classList.contains("dark"));
+}
+
+if(localStorage.getItem("theme")==="true"){
+document.body.classList.add("dark");
+}
+
+document.querySelectorAll("nav a").forEach(link=>{
+if(link.href === window.location.href){
+link.classList.add("active");
+}
+});
+</script>
+
+</body>
+</html>
